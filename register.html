@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | LearnBridge</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
+header{background:#102b50;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#fff}
+.logo span{color:#45c4b0}
+header a{color:white;text-decoration:none}
+main{max-width:850px;margin:45px auto;padding:20px}
+.card{background:white;padding:35px;border-radius:18px;box-shadow:0 8px 35px #17243a12}
+h1{text-align:center;color:#102b50;margin-bottom:10px}
+.subtitle{text-align:center;color:#68778d;margin-bottom:28px}
+.tabs{display:flex;gap:12px;margin-bottom:25px}
+.tabs button{flex:1;padding:15px;border:1px solid #d8e0eb;border-radius:9px;background:#f5f7fa;color:#102b50;font-weight:bold;cursor:pointer}
+.tabs button.active{background:#102b50;color:white}
+label{display:block;margin:15px 0 7px;font-weight:bold;font-size:14px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d5deea;border-radius:8px;font-size:15px;background:white}
+textarea{min-height:85px;resize:vertical}
+.submit{width:100%;padding:15px;background:#13a891;color:white;border:0;border-radius:9px;font-size:16px;font-weight:bold;margin-top:24px;cursor:pointer}
+.submit:hover{background:#0d8979}
+.notice{margin-top:18px;background:#edf8f6;padding:13px;border-radius:8px;color:#42635e;font-size:13px;line-height:1.6}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#738096;font-size:13px}
+@media(max-width:550px){.card{padding:22px}main{margin:20px auto}.logo{font-size:21px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Learn<span>Bridge</span></div>
+<a href="index.html">← Back to Home</a>
+</header>
+
+<main>
+<div class="card">
+<h1>Join LearnBridge</h1>
+<p class="subtitle">Start your learning journey with us.</p>
+
+<div class="tabs">
+<button type="button" class="active" id="studentTab" onclick="showForm('student')">I'm a Student</button>
+<button type="button" id="tutorTab" onclick="showForm('tutor')">I'm a Tutor</button>
+</div>
+
+<form id="studentForm">
+<h3>Student Registration</h3>
+
+<label>Full Name</label>
+<input type="text" placeholder="Enter your full name" required>
+
+<label>Email Address</label>
+<input type="email" placeholder="Enter your email" required>
+
+<label>Password</label>
+<input type="password" minlength="8" placeholder="Create a password (8 characters minimum)" required>
+
+<label>Education Level</label>
+<select required>
+<option value="">Select your level</option>
+<option>School</option>
+<option>College</option>
+<option>University</option>
+<option>Other</option>
+</select>
+
+<label>Subject of Interest</label>
+<input type="text" placeholder="e.g. Mathematics, Chemistry, English" required>
+
+<button class="submit" type="submit">Create Student Account</button>
+</form>
+
+<form id="tutorForm" class="hidden">
+<h3>Tutor Registration</h3>
+
+<label>Full Name</label>
+<input type="text" placeholder="Enter your full name" required>
+
+<label>Email Address</label>
+<input type="email" placeholder="Enter your email" required>
+
+<label>Password</label>
+<input type="password" minlength="8" placeholder="Create a password (8 characters minimum)" required>
+
+<label>Highest Qualification</label>
+<input type="text" placeholder="e.g. BS, MSc, PhD" required>
+
+<label>Teaching Experience</label>
+<select required>
+<option value="">Select experience</option>
+<option>Beginner</option>
+<option>1–2 years</option>
+<option>3–5 years</option>
+<option>More than 5 years</option>
+</select>
+
+<label>Subjects You Teach</label>
+<textarea placeholder="List your teaching subjects" required></textarea>
+
+<button class="submit" type="submit">Register as a Tutor</button>
+</form>
+
+<div class="notice">
+<strong>Note:</strong> This is the registration page design. Secure account creation and data storage will be activated after connecting the backend.
+</div>
+</div>
+</main>
+
+<footer>© 2026 LearnBridge. Connecting Students with Great Tutors.</footer>
+
+<script>
+function showForm(type){
+const student = type === 'student';
+document.getElementById('studentForm').classList.toggle('hidden',!student);
+document.getElementById('tutorForm').classList.toggle('hidden',student);
+document.getElementById('studentTab').classList.toggle('active',student);
+document.getElementById('tutorTab').classList.toggle('active',!student);
+}
+document.querySelectorAll('form').forEach(form=>{
+form.addEventListener('submit',function(e){
+e.preventDefault();
+alert('Thank you! The registration design is ready. Account creation will be available after backend setup.');
+});
+});
+</script>
+
+</body>
+</html>
