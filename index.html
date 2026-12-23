@@ -1,142 +1,234 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LearnBridge connects students with qualified tutors for school, college and university subjects through flexible online learning.">
-  <meta name="theme-color" content="#102a43">
-  <title>LearnBridge | Learn Without Limits</title>
-  <style>
-    :root{--navy:#102a43;--blue:#176b87;--teal:#19a7a0;--gold:#f3b64b;--ink:#203244;--muted:#607487;--paper:#f5f8fb;--white:#fff;--line:#e3ebf1}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
-    a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem;color:var(--navy);letter-spacing:-.5px}
-    .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;color:white;font-weight:900}
-    .links{display:flex;align-items:center;gap:25px;color:#43586b;font-size:.94rem}.links a:hover{color:var(--teal)}.nav-actions{display:flex;gap:10px;align-items:center}
-    .btn{border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
-    .btn-primary{background:var(--teal);color:#fff;box-shadow:0 7px 18px #19a7a02b}.btn-primary:hover{background:#128d88;transform:translateY(-1px)}
-    .btn-outline{background:#fff;color:var(--navy);border:1px solid #cbd8e2}.btn-outline:hover{border-color:var(--teal);color:var(--teal)}
-    .menu{display:none;background:none;border:0;font-size:1.6rem;color:var(--navy)}
-    .hero{background:radial-gradient(circle at 85% 20%,#d8f4f0 0,transparent 28%),linear-gradient(120deg,#f4fafc,#edf6f8);padding:78px 0 72px;overflow:hidden}
-    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px}.eyebrow{display:inline-flex;background:#dff5f1;color:#087c76;border-radius:99px;padding:6px 12px;font-size:.82rem;font-weight:800;letter-spacing:.3px}
-    h1{font-size:clamp(2.5rem,5vw,4.35rem);line-height:1.08;letter-spacing:-2px;color:var(--navy);margin:20px 0}.hero p{font-size:1.12rem;color:var(--muted);max-width:570px;margin:0 0 26px}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
-    .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:#50677a;font-size:.88rem}.trust span:before{content:"✓";color:var(--teal);font-weight:900;margin-right:7px}
-    .visual{min-height:360px;position:relative;display:grid;place-items:center}.visual-card{background:#fff;border:1px solid #e5edf2;border-radius:22px;padding:25px;width:min(360px,100%);box-shadow:0 25px 70px #163d5520;transform:rotate(2deg)}
-    .visual-top{display:flex;align-items:center;justify-content:space-between}.avatar{width:48px;height:48px;border-radius:50%;background:#d9f2ed;display:grid;place-items:center;font-size:1.5rem}
-    .pill{font-size:.75rem;background:#e8f7f4;color:#0a827b;border-radius:30px;padding:5px 10px;font-weight:800}.visual-card h3{margin:18px 0 3px;color:var(--navy)}.visual-card p{font-size:.9rem;margin:0;color:var(--muted)}
-    .progress{height:8px;background:#edf2f5;border-radius:10px;margin:18px 0 8px;overflow:hidden}.progress i{display:block;width:78%;height:100%;background:linear-gradient(90deg,var(--teal),#69c9bb);border-radius:10px}
-    .mini-row{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}.float{position:absolute;background:#fff;padding:13px 16px;border-radius:14px;box-shadow:0 12px 35px #173b4e1c;font-weight:700;color:var(--navy)}.float.one{top:28px;right:0}.float.two{bottom:25px;left:0}
-    section{padding:74px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 38px}.section-head h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.2;color:var(--navy);margin:0 0 12px;letter-spacing:-.8px}.section-head p{margin:0;color:var(--muted)}
-    .search-panel{background:#fff;border:1px solid var(--line);box-shadow:0 12px 35px #163d5510;border-radius:16px;padding:16px;display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-top:38px}
-    .field{width:100%;padding:13px 14px;border:1px solid #dce6ed;border-radius:10px;background:#fff;color:var(--ink);outline:none}.field:focus{border-color:var(--teal);box-shadow:0 0 0 3px #19a7a018}
-    .subjects{background:var(--paper)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.subject{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;transition:.2s}.subject:hover{transform:translateY(-4px);box-shadow:0 14px 30px #173b4e10}.subject .emoji{font-size:1.8rem}.subject h3{margin:10px 0 3px;color:var(--navy);font-size:1.05rem}.subject p{margin:0;color:var(--muted);font-size:.88rem}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.step{padding:26px;border:1px solid var(--line);border-radius:16px}.number{width:40px;height:40px;border-radius:12px;background:#e2f5f2;color:#087c76;display:grid;place-items:center;font-weight:900}.step h3{color:var(--navy);margin:15px 0 6px}.step p{color:var(--muted);margin:0;font-size:.94rem}
-    .cta{background:var(--navy);color:#fff;border-radius:22px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{font-size:2rem;line-height:1.2;margin:0 0 8px}.cta p{margin:0;color:#c4d4df}.cta .btn{background:var(--gold);color:#24394a;white-space:nowrap}
-    .faq{max-width:780px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:17px 0}.faq summary{cursor:pointer;font-weight:750;color:var(--navy)}.faq p{color:var(--muted);margin:10px 0 0}
-    footer{background:#0b2033;color:#c6d4df;padding:45px 0 22px}.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.foot strong{color:#fff;font-size:1.2rem}.foot p{max-width:390px;color:#aebfcb}.foot-links{display:flex;gap:20px;flex-wrap:wrap}.copyright{border-top:1px solid #294052;margin-top:30px;padding-top:18px;font-size:.83rem;color:#9eb0bd}
-    .notice{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#e8f7f4;color:#087c76;font-size:.9rem}
-    @media(max-width:800px){.links{display:none;position:absolute;top:74px;left:0;right:0;background:#fff;padding:18px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.nav-actions .btn-outline{display:none}.hero-grid{grid-template-columns:1fr;gap:20px}.visual{min-height:300px}.grid{grid-template-columns:repeat(2,1fr)}.search-panel{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}}
-    @media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:10px}.subject{padding:15px}.hero{padding:55px 0}.float.one{right:-5px}.float.two{left:-5px}.cta{padding:28px}.nav-actions .btn-primary{padding:9px 12px;font-size:.85rem}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LearnBridge connects students with qualified online tutors for school, college and university education.">
+<title>LearnBridge | Learn Without Limits</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:#172b46;background:#fff;line-height:1.6}
+a{text-decoration:none}
+header{background:#102b50;color:white;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.logo{font-size:27px;font-weight:800;color:white}
+.logo span{color:#40c4ae}
+nav{display:flex;gap:25px;align-items:center}
+nav a{color:white;font-size:14px}
+nav a:hover{color:#40c4ae}
+.nav-btn{background:#16a991;padding:10px 18px;border-radius:7px}
+.menu{display:none;background:none;color:white;border:0;font-size:26px}
+.hero{background:linear-gradient(120deg,#102b50,#174b70);color:white;padding:85px 7%;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px}
+.hero h1{font-size:49px;line-height:1.15;margin-bottom:22px}
+.hero h1 span{color:#43d0b6}
+.hero p{font-size:17px;color:#d8e5ef;max-width:570px;margin-bottom:28px}
+.btn{display:inline-block;padding:14px 23px;border-radius:8px;font-weight:bold;margin:5px}
+.primary{background:#16ae98;color:white}
+.secondary{background:white;color:#102b50}
+.hero-card{background:#fff;color:#102b50;padding:30px;border-radius:18px;box-shadow:0 15px 45px #07182c55}
+.hero-card h2{font-size:24px;margin-bottom:14px}
+.hero-card p{color:#65768b;font-size:14px;margin:8px 0}
+.hero-card .item{padding:13px;background:#f1f7fa;border-radius:9px;margin:10px 0}
+section{padding:70px 7%}
+.section-title{text-align:center;font-size:32px;color:#102b50;margin-bottom:12px}
+.section-sub{text-align:center;color:#718096;max-width:650px;margin:0 auto 38px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;padding:30px 7%;background:#f0f7f9}
+.stat strong{display:block;font-size:25px;color:#109b87}
+.stat span{color:#66758a;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:white;border:1px solid #e5ebf1;border-radius:14px;padding:27px;box-shadow:0 5px 20px #102b5009}
+.card .emoji{font-size:34px;margin-bottom:12px}
+.card h3{color:#102b50;margin-bottom:8px}
+.card p{font-size:14px;color:#718096}
+.card a{display:inline-block;margin-top:17px;color:#0c9d89;font-weight:bold}
+.soft{background:#f5f8fb}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:white;padding:25px;border-radius:13px;text-align:center}
+.number{width:43px;height:43px;background:#dff5ef;color:#078b77;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;font-size:20px;font-weight:bold}
+.join{background:#102b50;color:white;text-align:center;padding:65px 7%}
+.join h2{font-size:32px;margin-bottom:12px}
+.join p{color:#d1dfeb;margin-bottom:22px}
+footer{background:#091d36;color:#c5d3df;padding:40px 7%}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h3{color:white;margin-bottom:12px}
+footer a{display:block;color:#c5d3df;margin:7px 0;font-size:14px}
+footer a:hover{color:#40c4ae}
+.copyright{text-align:center;border-top:1px solid #29405a;margin-top:30px;padding-top:20px;font-size:13px}
+@media(max-width:750px){
+ header{padding:15px 5%}
+ .menu{display:block}
+ nav{display:none;position:absolute;top:65px;left:0;width:100%;background:#102b50;padding:22px;flex-direction:column;gap:18px}
+ nav.open{display:flex}
+ .hero{grid-template-columns:1fr;padding:60px 6%}
+ .hero h1{font-size:37px}
+ .grid,.steps{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr;gap:24px}
+ .footer-grid{grid-template-columns:1fr}
+ section{padding:55px 6%}
+}
+</style>
 </head>
+
 <body>
+
 <header>
-  <div class="wrap nav">
-    <a class="brand" href="#home" aria-label="LearnBridge home"><span class="logo">L</span>LearnBridge</a>
-    <nav class="links" id="navLinks" aria-label="Main navigation">
-      <a href="#subjects">Subjects</a><a href="#how">How it works</a><a href="#tutors">For tutors</a><a href="#faq">FAQs</a>
-    </nav>
-    <div class="nav-actions"><a class="btn btn-outline" href="#tutors">Become a tutor</a><a class="btn btn-primary" href="#find">Find a tutor</a><button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button></div>
-  </div>
+<a class="logo" href="index.html">Learn<span>Bridge</span></a>
+<button class="menu" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
+<nav id="nav">
+<a href="#home" onclick="closeMenu()">Home</a>
+<a href="#about" onclick="closeMenu()">About</a>
+<a href="#subjects" onclick="closeMenu()">Subjects</a>
+<a href="#how" onclick="closeMenu()">How It Works</a>
+<a href="register.html">Register</a>
+<a class="nav-btn" href="register.html">Join Now</a>
+</nav>
 </header>
+
 <main>
-  <section class="hero" id="home">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">A smarter way to learn</span>
-        <h1>Learn without limits. <span style="color:var(--teal)">Grow with confidence.</span></h1>
-        <p>Find the right tutor, strengthen your skills, and make progress in the subjects that matter to you — from school to university.</p>
-        <div class="hero-buttons"><a class="btn btn-primary" href="#find">Find your tutor <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="#how">Explore how it works</a></div>
-        <div class="trust"><span>Flexible online learning</span><span>Multiple subjects</span><span>Learn at your pace</span></div>
-      </div>
-      <div class="visual" aria-label="Illustration of an online learning progress card">
-        <div class="float one">✦ Learn at your pace</div>
-        <div class="visual-card">
-          <div class="visual-top"><div class="avatar">📚</div><span class="pill">YOUR LEARNING JOURNEY</span></div>
-          <h3>Small steps. Big progress.</h3><p>Build understanding one lesson at a time.</p>
-          <div class="progress"><i></i></div><div class="mini-row"><span>Keep moving forward</span><strong>78%</strong></div>
-          <hr style="border:0;border-top:1px solid #edf1f4;margin:20px 0">
-          <div style="display:flex;align-items:center;gap:12px"><div class="avatar" style="font-size:1.2rem">🎓</div><div><strong style="color:var(--navy)">Your goals, your pace</strong><p>Learning made more accessible.</p></div></div>
-        </div>
-        <div class="float two">✓ Every learner can grow</div>
-      </div>
-    </div>
-  </section>
-  <section id="find">
-    <div class="wrap">
-      <div class="section-head"><h2>What would you like to learn?</h2><p>Start with a subject or your education level. Your next learning step begins here.</p></div>
-      <form class="search-panel" id="searchForm">
-        <label><span style="display:block;font-size:.82rem;font-weight:700;margin:0 0 5px">Subject</span><select class="field" id="subjectSelect"><option value="">Choose a subject</option><option>Mathematics</option><option>English</option><option>Chemistry</option><option>Physics</option><option>Biology</option><option>Computer Science</option><option>Islamic Studies</option><option>Other subject</option></select></label>
-        <label><span style="display:block;font-size:.82rem;font-weight:700;margin:0 0 5px">Education level</span><select class="field" id="levelSelect"><option value="">Choose your level</option><option>School</option><option>College</option><option>University</option><option>Competitive exams</option><option>Skill development</option></select></label>
-        <div style="display:flex;align-items:end"><button class="btn btn-primary" type="submit" style="width:100%">Explore learning</button></div>
-      </form><div class="notice" id="searchNotice" role="status"></div>
-    </div>
-  </section>
-  <section class="subjects" id="subjects">
-    <div class="wrap">
-      <div class="section-head"><h2>Learning for every stage</h2><p>From foundational concepts to advanced study, explore a wide range of learning areas.</p></div>
-      <div class="grid">
-        <article class="subject"><div class="emoji">✏️</div><h3>School Subjects</h3><p>Build strong foundations and study habits.</p></article>
-        <article class="subject"><div class="emoji">📘</div><h3>College Studies</h3><p>Understand concepts and prepare for exams.</p></article>
-        <article class="subject"><div class="emoji">🎓</div><h3>University</h3><p>Get support with specialist subjects.</p></article>
-        <article class="subject"><div class="emoji">🌍</div><h3>Languages</h3><p>Improve communication and confidence.</p></article>
-        <article class="subject"><div class="emoji">🧪</div><h3>Science</h3><p>Explore chemistry, physics and biology.</p></article>
-        <article class="subject"><div class="emoji">💻</div><h3>Technology</h3><p>Develop digital and computing skills.</p></article>
-        <article class="subject"><div class="emoji">🕌</div><h3>Islamic Studies</h3><p>Learn with care, context and respect.</p></article>
-        <article class="subject"><div class="emoji">🏅</div><h3>Exam Preparation</h3><p>Prepare for tests and competitive exams.</p></article>
-      </div>
-    </div>
-  </section>
-  <section id="how">
-    <div class="wrap">
-      <div class="section-head"><h2>How LearnBridge works</h2><p>A simple path that brings learners and educators together.</p></div>
-      <div class="steps">
-        <article class="step"><div class="number">01</div><h3>Choose your subject</h3><p>Tell us what you want to learn and your current study level.</p></article>
-        <article class="step"><div class="number">02</div><h3>Connect with a tutor</h3><p>Explore tutor profiles and find someone who matches your learning goals.</p></article>
-        <article class="step"><div class="number">03</div><h3>Learn and progress</h3><p>Arrange lessons, ask questions and keep building your confidence.</p></article>
-      </div>
-    </div>
-  </section>
-  <section id="tutors" style="background:var(--paper)">
-    <div class="wrap"><div class="cta"><div><h2>Are you ready to teach?</h2><p>Share your knowledge and help learners move forward.</p></div><a class="btn" href="mailto:hello@learnbridge.example?subject=LearnBridge%20Tutor%20Interest">I want to teach <span aria-hidden="true">→</span></a></div></div>
-  </section>
-  <section id="faq">
-    <div class="wrap"><div class="section-head"><h2>Frequently asked questions</h2><p>A few things to know as we build the LearnBridge learning community.</p></div>
-      <div class="faq">
-        <details><summary>Who can use LearnBridge?</summary><p>LearnBridge is being planned for school, college and university students, as well as learners preparing for exams or developing new skills.</p></details>
-        <details><summary>Can teachers apply?</summary><p>Yes. The platform is designed to connect independent tutors and students. Tutor registration and verification will be added in a later development stage.</p></details>
-        <details><summary>Are lessons available right now?</summary><p>This is the first website version. Live tutor listings, accounts, bookings and payments are not active yet; they will need a secure backend before launch.</p></details>
-        <details><summary>Will LearnBridge work on mobile?</summary><p>Yes. This homepage is responsive and designed to work on Android phones, tablets and desktop screens.</p></details>
-      </div>
-    </div>
-  </section>
+<section class="hero" id="home">
+<div>
+<h1>Learn Without <span>Limits.</span></h1>
+<p>Discover the right tutor, strengthen your knowledge and achieve your academic goals. Quality online learning for every stage of education.</p>
+<a class="btn primary" href="register.html">Find Your Tutor →</a>
+<a class="btn secondary" href="register.html">Become a Tutor</a>
+</div>
+<div class="hero-card">
+<h2>Your Learning Journey Starts Here</h2>
+<p>One platform. Endless learning opportunities.</p>
+<div class="item">🎓 School Education</div>
+<div class="item">📚 College Preparation</div>
+<div class="item">🌍 University Learning</div>
+<div class="item">💻 Online One-to-One Tutoring</div>
+</div>
+</section>
+
+<div class="stats">
+<div class="stat"><strong>All Levels</strong><span>School to University</span></div>
+<div class="stat"><strong>Many Subjects</strong><span>Explore different fields</span></div>
+<div class="stat"><strong>Online Learning</strong><span>Learn from anywhere</span></div>
+</div>
+
+<section id="about">
+<h2 class="section-title">Welcome to LearnBridge</h2>
+<p class="section-sub">We believe every student deserves access to quality education and every great teacher deserves an opportunity to share knowledge.</p>
+<div class="grid">
+<div class="card">
+<div class="emoji">🎯</div>
+<h3>Our Mission</h3>
+<p>Make quality education more accessible by connecting students with suitable tutors.</p>
+</div>
+<div class="card">
+<div class="emoji">🤝</div>
+<h3>Our Community</h3>
+<p>Bring learners and educators together in one supportive learning environment.</p>
+</div>
+<div class="card">
+<div class="emoji">🌟</div>
+<h3>Our Vision</h3>
+<p>Create better opportunities for learning, teaching and academic growth worldwide.</p>
+</div>
+</div>
+</section>
+
+<section class="soft" id="subjects">
+<h2 class="section-title">Explore Education Levels</h2>
+<p class="section-sub">Find learning support for every stage of your educational journey.</p>
+<div class="grid">
+<div class="card">
+<div class="emoji">🏫</div>
+<h3>School Education</h3>
+<p>Build strong foundations in school subjects, homework and exam preparation.</p>
+<a href="register.html">Explore School Learning →</a>
+</div>
+<div class="card">
+<div class="emoji">📖</div>
+<h3>College Education</h3>
+<p>Get support with college courses, concepts, assignments and preparation.</p>
+<a href="register.html">Explore College Learning →</a>
+</div>
+<div class="card">
+<div class="emoji">🎓</div>
+<h3>University Education</h3>
+<p>Connect with tutors for undergraduate and advanced academic subjects.</p>
+<a href="register.html">Explore University Learning →</a>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Popular Subject Areas</h2>
+<p class="section-sub">Discover support across a wide range of academic disciplines.</p>
+<div class="grid">
+<div class="card"><div class="emoji">➗</div><h3>Mathematics</h3><p>Numbers, equations and problem-solving.</p></div>
+<div class="card"><div class="emoji">🧪</div><h3>Science</h3><p>Physics, Chemistry and Biology.</p></div>
+<div class="card"><div class="emoji">🌐</div><h3>Languages</h3><p>English and other language learning.</p></div>
+<div class="card"><div class="emoji">💻</div><h3>Computer Studies</h3><p>Computer science and technology subjects.</p></div>
+<div class="card"><div class="emoji">📊</div><h3>Business</h3><p>Accounting, Economics and Management.</p></div>
+<div class="card"><div class="emoji">📚</div><h3>Humanities</h3><p>History, Geography and Social Sciences.</p></div>
+</div>
+</section>
+
+<section class="soft" id="how">
+<h2 class="section-title">How LearnBridge Works</h2>
+<p class="section-sub">A simple journey towards better learning and teaching.</p>
+<div class="steps">
+<div class="step">
+<div class="number">1</div>
+<h3>Create an Account</h3>
+<p>Register as a student or a tutor.</p>
+</div>
+<div class="step">
+<div class="number">2</div>
+<h3>Explore & Connect</h3>
+<p>Discover learning opportunities and suitable tutors.</p>
+</div>
+<div class="step">
+<div class="number">3</div>
+<h3>Start Learning</h3>
+<p>Move forward with your educational goals.</p>
+</div>
+</div>
+</section>
+
+<section class="join">
+<h2>Be Part of LearnBridge</h2>
+<p>Whether you want to learn or teach, your journey begins here.</p>
+<a class="btn primary" href="register.html">Join as a Student</a>
+<a class="btn secondary" href="register.html">Join as a Tutor</a>
+</section>
 </main>
-<footer><div class="wrap"><div class="foot"><div><strong>LearnBridge</strong><p>Connecting curious minds with people who love to teach. Learn without limits.</p></div><div class="foot-links"><a href="#subjects">Subjects</a><a href="#how">How it works</a><a href="#tutors">Teach with us</a><a href="#faq">FAQs</a></div></div><div class="copyright">© <span id="year"></span> LearnBridge. All rights reserved. <span style="display:block;margin-top:5px">First website prototype — tutor accounts, bookings and payments are not yet enabled.</span></div></div></footer>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3 class="logo">Learn<span>Bridge</span></h3>
+<p>Connecting students with learning opportunities and educators around the world.</p>
+</div>
+<div>
+<h3>Explore</h3>
+<a href="#about">About Us</a>
+<a href="#subjects">Subjects</a>
+<a href="#how">How It Works</a>
+</div>
+<div>
+<h3>Get Started</h3>
+<a href="register.html">Student Registration</a>
+<a href="register.html">Tutor Registration</a>
+<a href="register.html">Join LearnBridge</a>
+</div>
+</div>
+<div class="copyright">© 2026 LearnBridge. All rights reserved.</div>
+</footer>
+
 <script>
-  const menuBtn=document.getElementById('menuBtn');
-  const navLinks=document.getElementById('navLinks');
-  menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰';});
-  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
-  document.getElementById('year').textContent=new Date().getFullYear();
-  document.getElementById('searchForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    const subject=document.getElementById('subjectSelect').value;
-    const level=document.getElementById('levelSelect').value;
-    const notice=document.getElementById('searchNotice');
-    notice.style.display='block';
-    notice.textContent=(subject||level)?`Your search: ${subject||'Any subject'}${level?' · '+level:''}. Tutor discovery will be enabled when the marketplace backend is connected.`:'Please choose a subject or education level to continue.';
-  });
+function toggleMenu(){
+document.getElementById('nav').classList.toggle('open');
+}
+function closeMenu(){
+document.getElementById('nav').classList.remove('open');
+}
 </script>
+
 </body>
 </html>
