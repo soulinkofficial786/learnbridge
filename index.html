@@ -1,11 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="LearnBridge connects students with qualified online tutors for school, college and university education.">
+<meta name="description" content="LearnBridge connects students with tutors for school, college and university education worldwide.">
 <title>LearnBridge | Learn Without Limits</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -14,11 +14,11 @@ a{text-decoration:none}
 header{background:#102b50;color:white;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
 .logo{font-size:27px;font-weight:800;color:white}
 .logo span{color:#40c4ae}
-nav{display:flex;gap:25px;align-items:center}
+nav{display:flex;gap:23px;align-items:center}
 nav a{color:white;font-size:14px}
 nav a:hover{color:#40c4ae}
 .nav-btn{background:#16a991;padding:10px 18px;border-radius:7px}
-.menu{display:none;background:none;color:white;border:0;font-size:26px}
+.menu{display:none;background:none;color:white;border:0;font-size:26px;cursor:pointer}
 .hero{background:linear-gradient(120deg,#102b50,#174b70);color:white;padding:85px 7%;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px}
 .hero h1{font-size:49px;line-height:1.15;margin-bottom:22px}
 .hero h1 span{color:#43d0b6}
@@ -56,20 +56,19 @@ footer a{display:block;color:#c5d3df;margin:7px 0;font-size:14px}
 footer a:hover{color:#40c4ae}
 .copyright{text-align:center;border-top:1px solid #29405a;margin-top:30px;padding-top:20px;font-size:13px}
 @media(max-width:750px){
- header{padding:15px 5%}
- .menu{display:block}
- nav{display:none;position:absolute;top:65px;left:0;width:100%;background:#102b50;padding:22px;flex-direction:column;gap:18px}
- nav.open{display:flex}
- .hero{grid-template-columns:1fr;padding:60px 6%}
- .hero h1{font-size:37px}
- .grid,.steps{grid-template-columns:1fr}
- .stats{grid-template-columns:1fr;gap:24px}
- .footer-grid{grid-template-columns:1fr}
- section{padding:55px 6%}
+header{padding:15px 5%}
+.menu{display:block}
+nav{display:none;position:absolute;top:65px;left:0;width:100%;background:#102b50;padding:22px;flex-direction:column;gap:18px}
+nav.open{display:flex}
+.hero{grid-template-columns:1fr;padding:60px 6%}
+.hero h1{font-size:37px}
+.grid,.steps{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr;gap:24px}
+.footer-grid{grid-template-columns:1fr}
+section{padding:55px 6%}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -90,8 +89,8 @@ footer a:hover{color:#40c4ae}
 <div>
 <h1>Learn Without <span>Limits.</span></h1>
 <p>Discover the right tutor, strengthen your knowledge and achieve your academic goals. Quality online learning for every stage of education.</p>
-<a class="btn primary" href="register.html">Find Your Tutor →</a>
-<a class="btn secondary" href="register.html">Become a Tutor</a>
+<a class="btn primary" href="register.html?role=student">Find Your Tutor →</a>
+<a class="btn secondary" href="register.html?role=tutor">Become a Tutor</a>
 </div>
 <div class="hero-card">
 <h2>Your Learning Journey Starts Here</h2>
@@ -113,21 +112,9 @@ footer a:hover{color:#40c4ae}
 <h2 class="section-title">Welcome to LearnBridge</h2>
 <p class="section-sub">We believe every student deserves access to quality education and every great teacher deserves an opportunity to share knowledge.</p>
 <div class="grid">
-<div class="card">
-<div class="emoji">🎯</div>
-<h3>Our Mission</h3>
-<p>Make quality education more accessible by connecting students with suitable tutors.</p>
-</div>
-<div class="card">
-<div class="emoji">🤝</div>
-<h3>Our Community</h3>
-<p>Bring learners and educators together in one supportive learning environment.</p>
-</div>
-<div class="card">
-<div class="emoji">🌟</div>
-<h3>Our Vision</h3>
-<p>Create better opportunities for learning, teaching and academic growth worldwide.</p>
-</div>
+<div class="card"><div class="emoji">🎯</div><h3>Our Mission</h3><p>Make quality education more accessible by connecting students with suitable tutors.</p></div>
+<div class="card"><div class="emoji">🤝</div><h3>Our Community</h3><p>Bring learners and educators together in one supportive learning environment.</p></div>
+<div class="card"><div class="emoji">🌟</div><h3>Our Vision</h3><p>Create better opportunities for learning, teaching and academic growth worldwide.</p></div>
 </div>
 </section>
 
@@ -135,24 +122,9 @@ footer a:hover{color:#40c4ae}
 <h2 class="section-title">Explore Education Levels</h2>
 <p class="section-sub">Find learning support for every stage of your educational journey.</p>
 <div class="grid">
-<div class="card">
-<div class="emoji">🏫</div>
-<h3>School Education</h3>
-<p>Build strong foundations in school subjects, homework and exam preparation.</p>
-<a href="register.html">Explore School Learning →</a>
-</div>
-<div class="card">
-<div class="emoji">📖</div>
-<h3>College Education</h3>
-<p>Get support with college courses, concepts, assignments and preparation.</p>
-<a href="register.html">Explore College Learning →</a>
-</div>
-<div class="card">
-<div class="emoji">🎓</div>
-<h3>University Education</h3>
-<p>Connect with tutors for undergraduate and advanced academic subjects.</p>
-<a href="register.html">Explore University Learning →</a>
-</div>
+<div class="card"><div class="emoji">🏫</div><h3>School Education</h3><p>Build strong foundations in school subjects, homework and exam preparation.</p><a href="register.html?role=student">Explore School Learning →</a></div>
+<div class="card"><div class="emoji">📖</div><h3>College Education</h3><p>Get support with college courses, concepts, assignments and preparation.</p><a href="register.html?role=student">Explore College Learning →</a></div>
+<div class="card"><div class="emoji">🎓</div><h3>University Education</h3><p>Connect with tutors for undergraduate and advanced academic subjects.</p><a href="register.html?role=student">Explore University Learning →</a></div>
 </div>
 </section>
 
@@ -173,50 +145,25 @@ footer a:hover{color:#40c4ae}
 <h2 class="section-title">How LearnBridge Works</h2>
 <p class="section-sub">A simple journey towards better learning and teaching.</p>
 <div class="steps">
-<div class="step">
-<div class="number">1</div>
-<h3>Create an Account</h3>
-<p>Register as a student or a tutor.</p>
-</div>
-<div class="step">
-<div class="number">2</div>
-<h3>Explore & Connect</h3>
-<p>Discover learning opportunities and suitable tutors.</p>
-</div>
-<div class="step">
-<div class="number">3</div>
-<h3>Start Learning</h3>
-<p>Move forward with your educational goals.</p>
-</div>
+<div class="step"><div class="number">1</div><h3>Create an Account</h3><p>Register as a student or a tutor.</p></div>
+<div class="step"><div class="number">2</div><h3>Explore & Connect</h3><p>Discover learning opportunities and suitable tutors.</p></div>
+<div class="step"><div class="number">3</div><h3>Start Learning</h3><p>Move forward with your educational goals.</p></div>
 </div>
 </section>
 
 <section class="join">
 <h2>Be Part of LearnBridge</h2>
 <p>Whether you want to learn or teach, your journey begins here.</p>
-<a class="btn primary" href="register.html">Join as a Student</a>
-<a class="btn secondary" href="register.html">Join as a Tutor</a>
+<a class="btn primary" href="register.html?role=student">Join as a Student</a>
+<a class="btn secondary" href="register.html?role=tutor">Join as a Tutor</a>
 </section>
 </main>
 
 <footer>
 <div class="footer-grid">
-<div>
-<h3 class="logo">Learn<span>Bridge</span></h3>
-<p>Connecting students with learning opportunities and educators around the world.</p>
-</div>
-<div>
-<h3>Explore</h3>
-<a href="#about">About Us</a>
-<a href="#subjects">Subjects</a>
-<a href="#how">How It Works</a>
-</div>
-<div>
-<h3>Get Started</h3>
-<a href="register.html">Student Registration</a>
-<a href="register.html">Tutor Registration</a>
-<a href="register.html">Join LearnBridge</a>
-</div>
+<div><h3 class="logo">Learn<span>Bridge</span></h3><p>Connecting students with learning opportunities and educators around the world.</p></div>
+<div><h3>Explore</h3><a href="#about">About Us</a><a href="#subjects">Subjects</a><a href="#how">How It Works</a></div>
+<div><h3>Get Started</h3><a href="register.html?role=student">Student Registration</a><a href="register.html?role=tutor">Tutor Registration</a><a href="register.html">Join LearnBridge</a></div>
 </div>
 <div class="copyright">© 2026 LearnBridge. All rights reserved.</div>
 </footer>
@@ -229,6 +176,5 @@ function closeMenu(){
 document.getElementById('nav').classList.remove('open');
 }
 </script>
-
 </body>
 </html>
