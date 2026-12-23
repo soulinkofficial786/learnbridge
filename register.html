@@ -1,49 +1,50 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Register | LearnBridge</title>
+<title>Join LearnBridge | Registration</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
-header{background:#102b50;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold;color:#fff}
-.logo span{color:#45c4b0}
-header a{color:white;text-decoration:none}
-main{max-width:850px;margin:45px auto;padding:20px}
-.card{background:white;padding:35px;border-radius:18px;box-shadow:0 8px 35px #17243a12}
-h1{text-align:center;color:#102b50;margin-bottom:10px}
-.subtitle{text-align:center;color:#68778d;margin-bottom:28px}
-.tabs{display:flex;gap:12px;margin-bottom:25px}
-.tabs button{flex:1;padding:15px;border:1px solid #d8e0eb;border-radius:9px;background:#f5f7fa;color:#102b50;font-weight:bold;cursor:pointer}
-.tabs button.active{background:#102b50;color:white}
-label{display:block;margin:15px 0 7px;font-weight:bold;font-size:14px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #d5deea;border-radius:8px;font-size:15px;background:white}
+body{font-family:Arial,sans-serif;background:#f1f5fb;color:#172b46;line-height:1.5}
+header{background:#102b50;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:white;text-decoration:none}
+.logo span{color:#40c4ae}
+header a.back{color:white;text-decoration:none;font-size:14px}
+main{max-width:760px;margin:45px auto;padding:15px}
+.card{background:white;padding:35px;border-radius:16px;box-shadow:0 8px 30px #102b5012}
+h1{text-align:center;color:#102b50;font-size:30px}
+.subtitle{text-align:center;color:#718096;margin:8px 0 28px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.tabs button{padding:14px;border:1px solid #dce4ed;background:#f5f7fa;color:#102b50;border-radius:8px;font-weight:bold;cursor:pointer}
+.tabs button.active{background:#102b50;color:white;border-color:#102b50}
+h3{margin-bottom:15px;color:#102b50}
+label{display:block;font-size:14px;font-weight:bold;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d5deea;border-radius:8px;font-size:15px;background:white;color:#172b46}
+input:focus,select:focus,textarea:focus{outline:2px solid #9be1d5;border-color:#16a991}
 textarea{min-height:85px;resize:vertical}
-.submit{width:100%;padding:15px;background:#13a891;color:white;border:0;border-radius:9px;font-size:16px;font-weight:bold;margin-top:24px;cursor:pointer}
-.submit:hover{background:#0d8979}
-.notice{margin-top:18px;background:#edf8f6;padding:13px;border-radius:8px;color:#42635e;font-size:13px;line-height:1.6}
+.submit{width:100%;padding:15px;background:#16a991;color:white;border:0;border-radius:8px;font-size:16px;font-weight:bold;margin-top:25px;cursor:pointer}
+.submit:hover{background:#108d7c}
 .hidden{display:none}
-footer{text-align:center;padding:25px;color:#738096;font-size:13px}
-@media(max-width:550px){.card{padding:22px}main{margin:20px auto}.logo{font-size:21px}}
+.note{margin-top:20px;background:#edf8f6;padding:14px;border-radius:8px;color:#49665f;font-size:13px}
+footer{text-align:center;padding:25px;color:#718096;font-size:13px}
+@media(max-width:550px){.card{padding:22px}main{margin:20px auto}.logo{font-size:22px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">Learn<span>Bridge</span></div>
-<a href="index.html">← Back to Home</a>
+<a class="logo" href="index.html">Learn<span>Bridge</span></a>
+<a class="back" href="index.html">← Back to Home</a>
 </header>
 
 <main>
 <div class="card">
 <h1>Join LearnBridge</h1>
-<p class="subtitle">Start your learning journey with us.</p>
+<p class="subtitle">Choose your role and begin your journey.</p>
 
 <div class="tabs">
-<button type="button" class="active" id="studentTab" onclick="showForm('student')">I'm a Student</button>
+<button type="button" id="studentTab" onclick="showForm('student')">I'm a Student</button>
 <button type="button" id="tutorTab" onclick="showForm('tutor')">I'm a Tutor</button>
 </div>
 
@@ -51,16 +52,16 @@ footer{text-align:center;padding:25px;color:#738096;font-size:13px}
 <h3>Student Registration</h3>
 
 <label>Full Name</label>
-<input type="text" placeholder="Enter your full name" required>
+<input type="text" name="studentName" placeholder="Enter your full name" required>
 
 <label>Email Address</label>
-<input type="email" placeholder="Enter your email" required>
+<input type="email" name="studentEmail" placeholder="Enter your email" required>
 
 <label>Password</label>
-<input type="password" minlength="8" placeholder="Create a password (8 characters minimum)" required>
+<input type="password" name="studentPassword" minlength="8" placeholder="Minimum 8 characters" required>
 
 <label>Education Level</label>
-<select required>
+<select name="education" required>
 <option value="">Select your level</option>
 <option>School</option>
 <option>College</option>
@@ -69,7 +70,7 @@ footer{text-align:center;padding:25px;color:#738096;font-size:13px}
 </select>
 
 <label>Subject of Interest</label>
-<input type="text" placeholder="e.g. Mathematics, Chemistry, English" required>
+<input type="text" name="interest" placeholder="e.g. Mathematics, Chemistry, English" required>
 
 <button class="submit" type="submit">Create Student Account</button>
 </form>
@@ -78,20 +79,20 @@ footer{text-align:center;padding:25px;color:#738096;font-size:13px}
 <h3>Tutor Registration</h3>
 
 <label>Full Name</label>
-<input type="text" placeholder="Enter your full name" required>
+<input type="text" name="tutorName" placeholder="Enter your full name" required>
 
 <label>Email Address</label>
-<input type="email" placeholder="Enter your email" required>
+<input type="email" name="tutorEmail" placeholder="Enter your email" required>
 
 <label>Password</label>
-<input type="password" minlength="8" placeholder="Create a password (8 characters minimum)" required>
+<input type="password" name="tutorPassword" minlength="8" placeholder="Minimum 8 characters" required>
 
 <label>Highest Qualification</label>
-<input type="text" placeholder="e.g. BS, MSc, PhD" required>
+<input type="text" name="qualification" placeholder="e.g. BS, MSc, PhD" required>
 
 <label>Teaching Experience</label>
-<select required>
-<option value="">Select experience</option>
+<select name="experience" required>
+<option value="">Select your experience</option>
 <option>Beginner</option>
 <option>1–2 years</option>
 <option>3–5 years</option>
@@ -99,13 +100,13 @@ footer{text-align:center;padding:25px;color:#738096;font-size:13px}
 </select>
 
 <label>Subjects You Teach</label>
-<textarea placeholder="List your teaching subjects" required></textarea>
+<textarea name="subjects" placeholder="List your teaching subjects" required></textarea>
 
 <button class="submit" type="submit">Register as a Tutor</button>
 </form>
 
-<div class="notice">
-<strong>Note:</strong> This is the registration page design. Secure account creation and data storage will be activated after connecting the backend.
+<div class="note">
+<strong>Important:</strong> This is currently the registration interface only. Real account creation, secure password handling and database storage will be activated after backend integration. Do not enter real passwords yet.
 </div>
 </div>
 </main>
@@ -114,17 +115,30 @@ footer{text-align:center;padding:25px;color:#738096;font-size:13px}
 
 <script>
 function showForm(type){
-const student = type === 'student';
-document.getElementById('studentForm').classList.toggle('hidden',!student);
-document.getElementById('tutorForm').classList.toggle('hidden',student);
-document.getElementById('studentTab').classList.toggle('active',student);
-document.getElementById('tutorTab').classList.toggle('active',!student);
+const isStudent = type === 'student';
+
+document.getElementById('studentForm').classList.toggle('hidden',!isStudent);
+document.getElementById('tutorForm').classList.toggle('hidden',isStudent);
+
+document.getElementById('studentTab').classList.toggle('active',isStudent);
+document.getElementById('tutorTab').classList.toggle('active',!isStudent);
+
+const url = new URL(window.location.href);
+url.searchParams.set('role',type);
+history.replaceState(null,'',url);
 }
-document.querySelectorAll('form').forEach(form=>{
-form.addEventListener('submit',function(e){
+
+const selectedRole = new URLSearchParams(window.location.search).get('role');
+showForm(selectedRole === 'tutor' ? 'tutor' : 'student');
+
+document.getElementById('studentForm').addEventListener('submit',function(e){
 e.preventDefault();
-alert('Thank you! The registration design is ready. Account creation will be available after backend setup.');
+alert('Student registration interface tested. Real account creation will be available after backend integration.');
 });
+
+document.getElementById('tutorForm').addEventListener('submit',function(e){
+e.preventDefault();
+alert('Tutor registration interface tested. Real account creation will be available after backend integration.');
 });
 </script>
 
