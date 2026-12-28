@@ -6,65 +6,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="LearnBridge connects students with tutors worldwide.">
 <title>LearnBridge | Learn Without Limits</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:85px}
 body{font-family:Arial,sans-serif;color:#172b46;line-height:1.6}
 a{text-decoration:none}
-header{background:#102b50;color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+
+header{
+background:#102b50;color:white;padding:16px 6%;
+display:flex;justify-content:space-between;align-items:center;
+position:sticky;top:0;z-index:100
+}
 .logo{font-size:27px;font-weight:bold;color:white}
 .logo span{color:#40c4ae}
 nav{display:flex;gap:20px;align-items:center}
 nav a{color:white;font-size:14px}
 .nav-btn{background:#16a991;padding:10px 16px;border-radius:7px}
 .menu{display:none;background:none;color:white;border:0;font-size:26px}
-.hero{background:linear-gradient(120deg,#102b50,#174b70);color:white;padding:75px 7%;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+
+.hero{
+background:linear-gradient(120deg,#102b50,#174b70);
+color:white;padding:75px 7%;
+display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center
+}
 .hero h1{font-size:46px;line-height:1.2;margin-bottom:20px}
 .hero h1 span{color:#43d0b6}
 .hero p{color:#d8e5ef;margin-bottom:24px}
 .btn{display:inline-block;padding:13px 20px;border-radius:8px;font-weight:bold;margin:5px}
 .primary{background:#16ae98;color:white}
 .secondary{background:white;color:#102b50}
+
 .hero-card{background:white;color:#102b50;padding:27px;border-radius:16px}
 .hero-card p{color:#65768b;margin:10px 0}
-.item{padding:12px;background:#f1f7fa;border-radius:8px;margin:9px 0}
+.item{
+display:block;padding:12px;background:#f1f7fa;
+border-radius:8px;margin:9px 0;color:#102b50;
+transition:.2s
+}
+.journey-link:hover{
+background:#dff5ef;color:#078b77;transform:translateX(4px)
+}
+
+.stats{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:20px;text-align:center;padding:28px;background:#f0f7f9
+}
+.stat strong{display:block;font-size:24px;color:#109b87}
+.stat span{color:#66758a;font-size:14px}
+
 section{padding:65px 7%}
 .section-title{text-align:center;font-size:31px;color:#102b50;margin-bottom:12px}
 .section-sub{text-align:center;color:#718096;max-width:680px;margin:0 auto 35px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;padding:28px;background:#f0f7f9}
-.stat strong{display:block;font-size:24px;color:#109b87}
-.stat span{color:#66758a;font-size:14px}
+
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:white;border:1px solid #e5ebf1;border-radius:14px;padding:24px;box-shadow:0 5px 20px #102b5009}
+.card{
+background:white;border:1px solid #e5ebf1;border-radius:14px;
+padding:24px;box-shadow:0 5px 20px #102b5009
+}
 .emoji{font-size:32px;margin-bottom:10px}
 .card h3{color:#102b50;margin-bottom:8px}
 .card p{font-size:14px;color:#718096}
+
 .expand-card summary{list-style:none;cursor:pointer}
 .expand-card summary::-webkit-details-marker{display:none}
-.expand-card summary:after{content:"＋ Explore Details";display:block;margin-top:15px;color:#0c9d89;font-size:14px;font-weight:bold}
+.expand-card summary:after{
+content:"＋ Explore Details";display:block;margin-top:15px;
+color:#0c9d89;font-size:14px;font-weight:bold
+}
 .expand-card[open] summary:after{content:"− Show Less"}
 .expand-card[open]{border-color:#40c4ae}
+
 .extra{border-top:1px solid #e5ebf1;margin-top:16px;padding-top:15px}
 .extra h4{color:#102b50;margin:13px 0 7px}
 .extra p{margin:6px 0}
-.subject-list{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}
-.subject-list span{background:#f0f7f9;padding:8px;border-radius:7px;font-size:13px;color:#23445e}
-.action-link{display:inline-block;background:#0c9d89;color:white;padding:10px 15px;border-radius:7px;margin-top:15px;font-size:14px}
+.subject-list{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:7px;margin:10px 0
+}
+.subject-list span{
+background:#f0f7f9;padding:8px;border-radius:7px;
+font-size:13px;color:#23445e
+}
+.action-link{
+display:inline-block;background:#0c9d89;color:white;
+padding:10px 15px;border-radius:7px;margin-top:15px;font-size:14px
+}
 .soft{background:#f5f8fb}
+
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .step{background:white;padding:24px;border-radius:12px;text-align:center}
-.number{width:42px;height:42px;background:#dff5ef;color:#078b77;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;font-weight:bold}
+.number{
+width:42px;height:42px;background:#dff5ef;color:#078b77;
+border-radius:50%;display:grid;place-items:center;
+margin:0 auto 12px;font-weight:bold
+}
 .join{background:#102b50;color:white;text-align:center;padding:60px 7%}
 .join p{color:#d1dfeb;margin:12px 0 20px}
+
 footer{background:#091d36;color:#c5d3df;padding:38px 7%}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
 footer h3{color:white;margin-bottom:10px}
 footer a{display:block;color:#c5d3df;margin:7px 0;font-size:14px}
 .copyright{text-align:center;border-top:1px solid #29405a;margin-top:25px;padding-top:18px;font-size:13px}
+
 @media(max-width:750px){
 header{padding:14px 5%}
 .menu{display:block}
-nav{display:none;position:absolute;top:60px;left:0;width:100%;background:#102b50;padding:20px;flex-direction:column}
+nav{
+display:none;position:absolute;top:60px;left:0;width:100%;
+background:#102b50;padding:20px;flex-direction:column
+}
 nav.open{display:flex}
 .hero{grid-template-columns:1fr;padding:55px 6%}
 .hero h1{font-size:36px}
@@ -75,11 +127,12 @@ section{padding:50px 6%}
 }
 </style>
 </head>
+
 <body>
 
 <header>
 <a class="logo" href="#home">Learn<span>Bridge</span></a>
-<button class="menu" onclick="toggleMenu()">☰</button>
+<button class="menu" onclick="toggleMenu()" aria-label="Open menu">☰</button>
 <nav id="nav">
 <a href="#home" onclick="closeMenu()">Home</a>
 <a href="#about" onclick="closeMenu()">About</a>
@@ -92,6 +145,7 @@ section{padding:50px 6%}
 </header>
 
 <main>
+
 <section class="hero" id="home">
 <div>
 <h1>Learn Without <span>Limits.</span></h1>
@@ -99,13 +153,15 @@ section{padding:50px 6%}
 <a class="btn primary" href="register.html?role=student">Find Your Tutor →</a>
 <a class="btn secondary" href="register.html?role=tutor">Become a Tutor</a>
 </div>
+
 <div class="hero-card">
 <h2>Your Learning Journey Starts Here</h2>
 <p>One platform. Endless learning opportunities.</p>
-<div class="item">🎓 School Education</div>
-<div class="item">📚 College Preparation</div>
-<div class="item">🌍 University Learning</div>
-<div class="item">💻 Online One-to-One Tutoring</div>
+
+<a class="item journey-link" href="#school">🎓 School Education →</a>
+<a class="item journey-link" href="#college">📚 College Preparation →</a>
+<a class="item journey-link" href="#university">🌍 University Learning →</a>
+<a class="item journey-link" href="#join">💻 Online One-to-One Tutoring →</a>
 </div>
 </section>
 
@@ -118,21 +174,39 @@ section{padding:50px 6%}
 <section id="about">
 <h2 class="section-title">Welcome to LearnBridge</h2>
 <p class="section-sub">Every student deserves access to quality education and every great teacher deserves an opportunity to share knowledge.</p>
+
 <div class="grid">
-
 <details class="card expand-card">
-<summary><div class="emoji">🎯</div><h3>Our Mission</h3><p>Make quality education accessible to everyone.</p></summary>
-<div class="extra"><p>LearnBridge connects students with qualified tutors and provides flexible learning opportunities regardless of location or background.</p></div>
+<summary>
+<div class="emoji">🎯</div>
+<h3>Our Mission</h3>
+<p>Make quality education accessible to everyone.</p>
+</summary>
+<div class="extra">
+<p>LearnBridge connects students with qualified tutors and provides flexible learning opportunities regardless of location or background.</p>
+</div>
 </details>
 
 <details class="card expand-card">
-<summary><div class="emoji">🤝</div><h3>Our Community</h3><p>Bring learners and educators together.</p></summary>
-<div class="extra"><p>We want to build a respectful community where students can ask questions and teachers can share knowledge and grow.</p></div>
+<summary>
+<div class="emoji">🤝</div>
+<h3>Our Community</h3>
+<p>Bring learners and educators together.</p>
+</summary>
+<div class="extra">
+<p>We want to build a respectful community where students can ask questions and teachers can share knowledge and grow.</p>
+</div>
 </details>
 
 <details class="card expand-card">
-<summary><div class="emoji">🌟</div><h3>Our Vision</h3><p>Create learning opportunities worldwide.</p></summary>
-<div class="extra"><p>Our vision is a global learning platform where students discover suitable tutors and educators reach learners beyond geographical boundaries.</p></div>
+<summary>
+<div class="emoji">🌟</div>
+<h3>Our Vision</h3>
+<p>Create learning opportunities worldwide.</p>
+</summary>
+<div class="extra">
+<p>Our vision is a global learning platform where students discover suitable tutors and educators reach learners beyond geographical boundaries.</p>
+</div>
 </details>
 </div>
 </section>
@@ -140,101 +214,185 @@ section{padding:50px 6%}
 <section class="soft" id="education">
 <h2 class="section-title">Explore Education Levels</h2>
 <p class="section-sub">Select an education level to explore classes, programs and subjects.</p>
+
 <div class="grid">
 
-<details class="card expand-card">
-<summary><div class="emoji">🏫</div><h3>School Education</h3><p>Primary to higher secondary education.</p></summary>
+<details class="card expand-card" id="school">
+<summary>
+<div class="emoji">🏫</div>
+<h3>School Education</h3>
+<p>Primary to higher secondary education.</p>
+</summary>
 <div class="extra">
 <h4>Primary Education</h4>
-<div class="subject-list"><span>Class 1</span><span>Class 2</span><span>Class 3</span><span>Class 4</span><span>Class 5</span></div>
+<div class="subject-list">
+<span>Class 1</span><span>Class 2</span><span>Class 3</span><span>Class 4</span><span>Class 5</span>
+</div>
 <h4>Middle Education</h4>
-<div class="subject-list"><span>Class 6</span><span>Class 7</span><span>Class 8</span></div>
+<div class="subject-list">
+<span>Class 6</span><span>Class 7</span><span>Class 8</span>
+</div>
 <h4>Secondary Education</h4>
 <div class="subject-list"><span>Class 9</span><span>Class 10</span></div>
 <h4>Higher Secondary</h4>
 <div class="subject-list"><span>Class 11</span><span>Class 12</span></div>
 <h4>School Subjects</h4>
-<div class="subject-list"><span>Mathematics</span><span>English</span><span>Urdu</span><span>Physics</span><span>Chemistry</span><span>Biology</span><span>Computer Science</span><span>Islamic Studies</span><span>Pakistan Studies</span><span>General Science</span></div>
+<div class="subject-list">
+<span>Mathematics</span><span>English</span><span>Urdu</span>
+<span>Physics</span><span>Chemistry</span><span>Biology</span>
+<span>Computer Science</span><span>Islamic Studies</span>
+<span>Pakistan Studies</span><span>General Science</span>
+</div>
 <a class="action-link" href="register.html?role=student">Register as Student →</a>
 </div>
 </details>
 
-<details class="card expand-card">
-<summary><div class="emoji">📖</div><h3>College Education</h3><p>Intermediate, associate degrees and diplomas.</p></summary>
+<details class="card expand-card" id="college">
+<summary>
+<div class="emoji">📖</div>
+<h3>College Education</h3>
+<p>Intermediate, associate degrees and diplomas.</p>
+</summary>
 <div class="extra">
 <h4>Intermediate Programs</h4>
-<div class="subject-list"><span>FA</span><span>FSc Pre-Medical</span><span>FSc Pre-Engineering</span><span>ICS</span><span>ICom</span><span>General Science</span></div>
+<div class="subject-list">
+<span>FA</span><span>FSc Pre-Medical</span><span>FSc Pre-Engineering</span>
+<span>ICS</span><span>ICom</span><span>General Science</span>
+</div>
 <h4>Associate Degrees</h4>
-<div class="subject-list"><span>Arts</span><span>Science</span><span>Commerce</span><span>Computer Science</span></div>
+<div class="subject-list">
+<span>Arts</span><span>Science</span><span>Commerce</span><span>Computer Science</span>
+</div>
 <h4>Diploma Programs</h4>
-<div class="subject-list"><span>Technical Diplomas</span><span>Business Diplomas</span><span>Computer Diplomas</span><span>Professional Courses</span></div>
+<div class="subject-list">
+<span>Technical Diplomas</span><span>Business Diplomas</span>
+<span>Computer Diplomas</span><span>Professional Courses</span>
+</div>
 <h4>Popular Subjects</h4>
-<div class="subject-list"><span>Mathematics</span><span>Physics</span><span>Chemistry</span><span>Biology</span><span>Accounting</span><span>Economics</span><span>Computer Science</span><span>English</span></div>
+<div class="subject-list">
+<span>Mathematics</span><span>Physics</span><span>Chemistry</span>
+<span>Biology</span><span>Accounting</span><span>Economics</span>
+<span>Computer Science</span><span>English</span>
+</div>
 <a class="action-link" href="register.html?role=student">Register as Student →</a>
 </div>
 </details>
 
-<details class="card expand-card">
-<summary><div class="emoji">🎓</div><h3>University Education</h3><p>Undergraduate, postgraduate and research studies.</p></summary>
+<details class="card expand-card" id="university">
+<summary>
+<div class="emoji">🎓</div>
+<h3>University Education</h3>
+<p>Undergraduate, postgraduate and research studies.</p>
+</summary>
 <div class="extra">
 <h4>Bachelor's Degrees</h4>
-<div class="subject-list"><span>BS</span><span>BA</span><span>BSc</span><span>BBA</span><span>Engineering</span><span>Computer Science</span></div>
+<div class="subject-list">
+<span>BS</span><span>BA</span><span>BSc</span><span>BBA</span>
+<span>Engineering</span><span>Computer Science</span>
+</div>
 <h4>Master's Degrees</h4>
 <div class="subject-list"><span>MA</span><span>MSc</span><span>MBA</span><span>MS</span></div>
 <h4>Advanced Studies</h4>
-<div class="subject-list"><span>MPhil</span><span>PhD</span><span>Research Support</span><span>Thesis Guidance</span></div>
+<div class="subject-list">
+<span>MPhil</span><span>PhD</span><span>Research Support</span><span>Thesis Guidance</span>
+</div>
 <h4>Popular Subjects</h4>
-<div class="subject-list"><span>Chemistry</span><span>Physics</span><span>Mathematics</span><span>Biology</span><span>Economics</span><span>Accounting</span><span>Programming</span><span>Statistics</span></div>
+<div class="subject-list">
+<span>Chemistry</span><span>Physics</span><span>Mathematics</span>
+<span>Biology</span><span>Economics</span><span>Accounting</span>
+<span>Programming</span><span>Statistics</span>
+</div>
 <a class="action-link" href="register.html?role=student">Register as Student →</a>
 </div>
 </details>
+
 </div>
 </section>
 
 <section id="popular-subjects">
 <h2 class="section-title">Popular Subject Areas</h2>
 <p class="section-sub">Choose a category to explore its available subjects.</p>
+
 <div class="grid">
 
 <details class="card expand-card">
 <summary><div class="emoji">➗</div><h3>Mathematics</h3><p>Mathematical concepts and problem-solving.</p></summary>
-<div class="extra"><div class="subject-list"><span>Basic Mathematics</span><span>Algebra</span><span>Geometry</span><span>Trigonometry</span><span>Calculus</span><span>Statistics</span><span>Applied Mathematics</span><span>Discrete Mathematics</span></div></div>
+<div class="extra"><div class="subject-list">
+<span>Basic Mathematics</span><span>Algebra</span><span>Geometry</span>
+<span>Trigonometry</span><span>Calculus</span><span>Statistics</span>
+<span>Applied Mathematics</span><span>Discrete Mathematics</span>
+</div></div>
 </details>
 
 <details class="card expand-card">
 <summary><div class="emoji">🧪</div><h3>Science</h3><p>Explore scientific disciplines.</p></summary>
-<div class="extra"><div class="subject-list"><span>Physics</span><span>Chemistry</span><span>Biology</span><span>Environmental Science</span><span>General Science</span><span>Microbiology</span><span>Biochemistry</span><span>Earth Science</span></div></div>
+<div class="extra"><div class="subject-list">
+<span>Physics</span><span>Chemistry</span><span>Biology</span>
+<span>Environmental Science</span><span>General Science</span>
+<span>Microbiology</span><span>Biochemistry</span><span>Earth Science</span>
+</div></div>
 </details>
 
 <details class="card expand-card">
 <summary><div class="emoji">🌐</div><h3>Languages</h3><p>Improve communication and language skills.</p></summary>
-<div class="extra"><div class="subject-list"><span>English</span><span>Urdu</span><span>Arabic</span><span>French</span><span>Spoken English</span><span>Grammar</span><span>Creative Writing</span><span>Academic Writing</span></div></div>
+<div class="extra"><div class="subject-list">
+<span>English</span><span>Urdu</span><span>Arabic</span><span>French</span>
+<span>Spoken English</span><span>Grammar</span>
+<span>Creative Writing</span><span>Academic Writing</span>
+</div></div>
 </details>
 
 <details class="card expand-card">
 <summary><div class="emoji">💻</div><h3>Computer Studies</h3><p>Computing, programming and technology.</p></summary>
-<div class="extra"><div class="subject-list"><span>Computer Science</span><span>Programming</span><span>Web Development</span><span>Information Technology</span><span>Database Management</span><span>Artificial Intelligence</span><span>Networking</span><span>Cybersecurity</span></div></div>
+<div class="extra"><div class="subject-list">
+<span>Computer Science</span><span>Programming</span>
+<span>Web Development</span><span>Information Technology</span>
+<span>Database Management</span><span>Artificial Intelligence</span>
+<span>Networking</span><span>Cybersecurity</span>
+</div></div>
 </details>
 
 <details class="card expand-card">
 <summary><div class="emoji">📊</div><h3>Business</h3><p>Business, finance and management.</p></summary>
-<div class="extra"><div class="subject-list"><span>Accounting</span><span>Economics</span><span>Business Studies</span><span>Marketing</span><span>Management</span><span>Finance</span><span>Entrepreneurship</span><span>Human Resources</span></div></div>
+<div class="extra"><div class="subject-list">
+<span>Accounting</span><span>Economics</span><span>Business Studies</span>
+<span>Marketing</span><span>Management</span><span>Finance</span>
+<span>Entrepreneurship</span><span>Human Resources</span>
+</div></div>
 </details>
 
 <details class="card expand-card">
 <summary><div class="emoji">📚</div><h3>Humanities</h3><p>Society, history and human behaviour.</p></summary>
-<div class="extra"><div class="subject-list"><span>History</span><span>Geography</span><span>Sociology</span><span>Psychology</span><span>Political Science</span><span>Philosophy</span><span>Islamic Studies</span><span>Social Sciences</span></div></div>
+<div class="extra"><div class="subject-list">
+<span>History</span><span>Geography</span><span>Sociology</span>
+<span>Psychology</span><span>Political Science</span>
+<span>Philosophy</span><span>Islamic Studies</span><span>Social Sciences</span>
+</div></div>
 </details>
+
 </div>
 </section>
 
 <section class="soft" id="how">
 <h2 class="section-title">How LearnBridge Works</h2>
 <p class="section-sub">A simple journey towards better learning and teaching.</p>
+
 <div class="steps">
-<div class="step"><div class="number">1</div><h3>Create an Account</h3><p>Register as a student or tutor.</p></div>
-<div class="step"><div class="number">2</div><h3>Explore & Connect</h3><p>Discover learning opportunities and tutors.</p></div>
-<div class="step"><div class="number">3</div><h3>Start Learning</h3><p>Move forward with your educational goals.</p></div>
+<div class="step">
+<div class="number">1</div>
+<h3>Create an Account</h3>
+<p>Register as a student or tutor.</p>
+</div>
+<div class="step">
+<div class="number">2</div>
+<h3>Explore & Connect</h3>
+<p>Discover learning opportunities and tutors.</p>
+</div>
+<div class="step">
+<div class="number">3</div>
+<h3>Start Learning</h3>
+<p>Move forward with your educational goals.</p>
+</div>
 </div>
 </section>
 
@@ -244,13 +402,29 @@ section{padding:50px 6%}
 <a class="btn primary" href="register.html?role=student">Join as a Student</a>
 <a class="btn secondary" href="register.html?role=tutor">Join as a Tutor</a>
 </section>
+
 </main>
 
 <footer>
 <div class="footer-grid">
-<div><h3 class="logo">Learn<span>Bridge</span></h3><p>Connecting students with learning opportunities and educators around the world.</p></div>
-<div><h3>Explore</h3><a href="#home">Home</a><a href="#about">About Us</a><a href="#education">Education Levels</a><a href="#popular-subjects">Popular Subjects</a><a href="#how">How It Works</a></div>
-<div><h3>Get Started</h3><a href="register.html?role=student">Student Registration</a><a href="register.html?role=tutor">Tutor Registration</a><a href="#join">Join LearnBridge</a></div>
+<div>
+<h3 class="logo">Learn<span>Bridge</span></h3>
+<p>Connecting students with learning opportunities and educators around the world.</p>
+</div>
+<div>
+<h3>Explore</h3>
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#education">Education Levels</a>
+<a href="#popular-subjects">Popular Subjects</a>
+<a href="#how">How It Works</a>
+</div>
+<div>
+<h3>Get Started</h3>
+<a href="register.html?role=student">Student Registration</a>
+<a href="register.html?role=tutor">Tutor Registration</a>
+<a href="#join">Join LearnBridge</a>
+</div>
 </div>
 <div class="copyright">© 2026 LearnBridge. All rights reserved.</div>
 </footer>
@@ -263,5 +437,6 @@ function closeMenu(){
 document.getElementById('nav').classList.remove('open');
 }
 </script>
+
 </body>
 </html>
